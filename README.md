@@ -1,138 +1,77 @@
-# 📊 Customer Churn Prediction Using Machine Learning
+# Customer Churn Prediction
 
-A simple machine learning project that predicts whether a customer is likely to **churn** or **stay** based on basic customer information.
+## Technology Stack
 
-The project uses a **Decision Tree Classifier** and provides a simple **Streamlit web interface** for making predictions.
+- **Python**
+- **Pandas** - data loading and preprocessing
+- **scikit-learn** - model training and evaluation
+- **Joblib** - model serialization
+- **Streamlit** - interactive web application
+- **Jupyter Notebook** - data analysis and model development
 
-## 🎯 Project Objective
+## Project Structure
 
-The main objective of this project is to build a basic customer churn prediction system using machine learning.
+```text
+churn-prediction-using-data-science/
+|-- app.py                  # Streamlit application
+|-- notebook.ipynb          # Data analysis and model training
+|-- churn_data.csv          # Customer churn dataset
+|-- churn_model.pkl         # Trained machine-learning model
+|-- model_columns.pkl       # Model feature-column schema
+|-- README.md               # Project documentation
+```
 
-The system takes customer details such as:
+## Getting Started
+python -m streamlit run app.py 
 
-* Age
-* Tenure 
-* Monthly Charges
-* Tech Support
+streamlit run app.py
 
-and predicts whether the customer is likely to:
-
-* 🚨 **Churn**
-* ✅ **Stay**
-
-## 🛠️ Technologies Used
-
-* **Python**
-* **Pandas** – Data loading and preprocessing
-* **Scikit-learn** – Machine learning
-* **Decision Tree Classifier** – Churn prediction
-* **Streamlit** – Web interface
-* **Pickle** – Saving and loading the trained model
-* **Jupyter Notebook** – Model development and testing
-
-## 📁 Project Structure
-
-Customer-Churn-Project/
-│
-├── customer_churn_data.csv
-├── churn_prediction_basic.ipynb
-├── churn_model.pkl
-├── app.py
-└── README.md
-
- 
-## 🔄 Project Workflow
-
-Customer Dataset
-       ↓
-Data Loading using Pandas
-       ↓
-Data Preprocessing
-       ↓
-Label Encoding
-       ↓
-Feature Selection
-       ↓
-Train-Test Split
-       ↓
-Decision Tree Classifier
-       ↓
-Model Training
-       ↓
-Prediction
-       ↓
-Accuracy Evaluation
-       ↓
-Save Model
-       ↓
-Streamlit Application
-       ↓
-Churn / Stay Prediction
+Open the local URL printed in your terminal. Enter the customer's tenure, monthly charges, technical support status, and contract type, then select **Predict Customer Churn**.
 
 
-## 📊 Features Used
+Customer Churn Prediction
+1. Dataset loading and inspection
+   Load 7,043 customer records with 21 columns.
 
-For simplicity, the machine learning model uses four features:
+2. Feature selection
+   Select tenure, MonthlyCharges, TechSupport, and Contract.
 
-1. **Age** – Customer's age
-2. **Tenure** – Number of months the customer has been with the company
-3. **Monthly Charges** – Customer's monthly payment
-4. **Tech Support** – Whether the customer has technical support
+3. Data encoding
+   Convert the categorical features into numerical columns using pd.get_dummies(). The four selected inputs become six model features.
 
-The target variable is:
+4. Train-test split
+   Use 80% of the data for training and 20% for testing.
 
-**Churn** – Whether the customer leaves the service.
+5. Model training
+   Train Logistic Regression and Decision Tree classifiers.
 
-## 🤖 Machine Learning Model
+6. Model evaluation
+   Compare accuracy, precision, recall, F1-score, and the confusion matrix.
 
-The project uses a **Decision Tree Classifier** from Scikit-learn.
+7. Model saving
+   Save the trained model and its expected feature-column names using Joblib.
 
-The dataset is divided into:
+8. Streamlit application
+   Collect new customer details, prepare the inputs, and display the predicted churn status and probability.
 
-* **80% Training Data**
-* **20% Testing Data**
+## How It Works
 
-The model is trained using the training data and then tested using unseen testing data.
+1. The trained model and expected feature columns are loaded.
+2. The user enters customer details in the Streamlit form.
+3. Categorical values are encoded with `pandas.get_dummies`.
+4. Input columns are aligned with the model's training schema.
+5. The model predicts churn and calculates a probability.
+6. The application presents the result and a suggested customer action.
 
-The model's performance is measured using **accuracy**.
+## Dataset
 
-## 🌐 Streamlit Application
+The project uses the Telco Customer Churn dataset from Kaggle. It contains 7,043 customer records and 21 columns covering demographics, subscribed services, account information, billing details, and churn status.
 
-The Streamlit application provides a simple interface where the user can enter:
-
-* Age
-* Tenure
-* Monthly Charges
-* Tech Support
-
-After clicking the **Predict Churn** button, the trained model predicts whether the customer is likely to churn or stay.
-
-## 📌 Expected Output
-
-The application displays one of two results:
-
-
-🚨 Customer is likely to CHURN
+**Dataset source:** [Telco Customer Churn on Kaggle](https://www.kaggle.com/code/amrbakr95/telco-customer-churn-logistic-regression/input)
 
 
-or
+## Author
 
+**Rohit Rana**
 
-✅ Customer is likely to STAY
-
-
-## 🔮 Future Scope
-
-The project can be improved in the future by:
-
-* Using more customer features
-* Trying different machine learning algorithms
-* Improving model accuracy
-* Adding data visualizations
-* Adding more evaluation metrics
-* Deploying the application online
-* Using a larger real-world customer dataset
-
-## 👨‍💻 Author
-Rohit Rana
-
+- GitHub: [Rohit-Rana-01](https://github.com/Rohit-Rana-01)
